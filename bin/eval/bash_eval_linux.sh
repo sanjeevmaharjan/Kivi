@@ -66,10 +66,11 @@ done
 # 2.0 100.0000000000001
 
 case_scale=(3 4 5 6 8 10 13 16 20 25 32 40 50 64 80 100)
-case_id=(d1 s4 s9 s6 s3 h2 s1 h1)
+# case_id=(d1 s4 s9 s6 s3 h2 s1 h1)
+case_id=(c1 c2 c3 c4 c5 c6 c7 c8)
 count=3
 # case_scale=(10)
-# case_id=(s4 s1 s9)
+# case_id=(c6 c8)
 
 if [ ! -d "$RESULTS_DIR" ]; then
     mkdir $RESULTS_DIR
@@ -126,9 +127,9 @@ do
 			if [ $1 != 1 ] && [ $2 != 1 ]
 			then
 				echo "Working on violation cases"
-				echo "python3 $KIVI_RUNNER -c $case -s $i >> $cur_log_base_file"
+				echo "python3 $KIVI_RUNNER -c $case -s $i -to $timeout >> $cur_log_base_file"
 				start_time="$($DATE_EXEC -u +%s.%N)"
-				python3 "$KIVI_RUNNER" -c $case -s $i >> $cur_log_base_file
+				python3 "$KIVI_RUNNER" -c $case -s $i -to $timeout >> $cur_log_base_file
 				end_time="$($DATE_EXEC -u +%s.%N)"
 				elapsed="$(bc <<<"$end_time-$start_time")"
 				elapsed_all_vio="$(bc <<<"$elapsed+$elapsed_all_vio")"
@@ -138,9 +139,9 @@ do
 			if [ $1 -gt 0 ] && [ $2 != 1 ]
 			then
 				echo "Working on non-violation cases"
-				echo "python3 $KIVI_RUNNER -c $case -s $i -cn >> ${cur_log_base_file}_cn"
+				echo "python3 $KIVI_RUNNER -c $case -s $i -cn -to $timeout >> ${cur_log_base_file}_cn"
 				start_time="$($DATE_EXEC -u +%s.%N)"
-				python3 "$KIVI_RUNNER" -c $case -s $i -cn >> ${cur_log_base_file}_cn
+				python3 "$KIVI_RUNNER" -c $case -s $i -cn -to $timeout >> ${cur_log_base_file}_cn
 				end_time="$($DATE_EXEC -u +%s.%N)"
 				elapsed="$(bc <<<"$end_time-$start_time")"
 				elapsed_all_non_vio="$(bc <<<"$elapsed+$elapsed_all_non_vio")"
@@ -150,9 +151,9 @@ do
 			if [ $1 != 1 ] && [ $2 -gt 0 ]
 			then
 				echo "first bench mark the actual result for the cases.."
-				echo "python3 $KIVI_RUNNER -c $case -s $i -o >> ${cur_log_base_file}_o"
+				echo "python3 $KIVI_RUNNER -c $case -s $i -o -to $timeout >> ${cur_log_base_file}_o"
 				start_time="$($DATE_EXEC -u +%s.%N)"
-				python3 "$KIVI_RUNNER" -c $case -s $i -o >> ${cur_log_base_file}_o
+				python3 "$KIVI_RUNNER" -c $case -s $i -o -to $timeout >> ${cur_log_base_file}_o
 				end_time="$($DATE_EXEC -u +%s.%N)"
 				elapsed="$(bc <<<"$end_time-$start_time")"
 				elapsed_all_vio_o="$(bc <<<"$elapsed+$elapsed_all_vio_o")"
@@ -161,9 +162,9 @@ do
 
 			if [ $1 -gt 0 ] && [ $2 -gt 0 ]
 			then
-				echo "python3 $KIVI_RUNNER -c $case -s $i -o -cn -to 1000 >> ${cur_log_base_file}_cn_o"
+				echo "python3 $KIVI_RUNNER -c $case -s $i -o -cn -to $timeout >> ${cur_log_base_file}_cn_o"
 				start_time="$($DATE_EXEC -u +%s.%N)"
-				python3 "$KIVI_RUNNER" -c $case -s $i -o -cn -to 1000 >> ${cur_log_base_file}_cn_o
+				python3 "$KIVI_RUNNER" -c $case -s $i -o -cn -to $timeout >> ${cur_log_base_file}_cn_o
 				end_time="$($DATE_EXEC -u +%s.%N)"
 				elapsed="$(bc <<<"$end_time-$start_time")"
 				elapsed_all_non_vio_o="$(bc <<<"$elapsed+$elapsed_all_non_vio_o")"

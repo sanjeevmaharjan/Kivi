@@ -244,6 +244,8 @@ def convert_event_para_name_to_index(json_config, para, value):
 		for i in range(0, len(json_config["setup"]["d"])):
 			if str(json_config["setup"]["d"][i]["name"]) == str(value):
 				return str(i+1)
+	
+	return str(value)
 
 def generate_event_user_command_one(json_config, all_stat, cur_json, s_proc_after_stable, s_first_proc):
 	cur_p = 1
