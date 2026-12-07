@@ -267,8 +267,7 @@ its value is bounded memory.
 Adaptive miss rate: 0 / 46 inferred cells disagree with the corrected
 baseline.
 
-**C6 baseline note.** The C6 baseline above is a *corrected* baseline. The
-authors' Nov 5, 2023 commit replaced working `str(value)` with
+**C6 baseline note.** The C6 baseline above is a *corrected* baseline. Replaced working `str(value)` with
 `convert_event_para_name_to_index` in `kivi/model_generator.py`, which returns
 nothing for the `maintenance` event's `p` parameter, so model generation for
 clean checkouts crashes; the pre-fix baseline (143.66 s, all 80 cells
