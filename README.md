@@ -267,15 +267,6 @@ its value is bounded memory.
 Adaptive miss rate: 0 / 46 inferred cells disagree with the corrected
 baseline.
 
-**C6 baseline note.** The C6 baseline above is a *corrected* baseline. Replaced working `str(value)` with
-`convert_event_para_name_to_index` in `kivi/model_generator.py`, which returns
-nothing for the `maintenance` event's `p` parameter, so model generation for
-clean checkouts crashes; the pre-fix baseline (143.66 s, all 80 cells
-violating) was generated with maintenance never running. The fix is
-`return str(value)` for any parameter other than `targetDeployment`. With it,
-the regenerated baseline matches the paper's panel (e) rule exactly
-(non-violation iff P ≤ N−1; 15 clean cells).
-
 ## Paper and Documentation
 Please find more documents in `documents/`, including an [overview of the system architecture](documents/sys_arch.md). We are still working on adding more docs onto this repo.
 
